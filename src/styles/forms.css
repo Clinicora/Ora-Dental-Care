@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Forms: fields, validation states, demo notices and success panels
+   ========================================================================== */
+
+.clinic-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.field__required {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #dbe4f0;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html[lang='ar'] .field__input {
+  font-size: 0.95rem;
+}
+
+.field__input::placeholder {
+  color: #9aa5b6;
+}
+
+.field__input:hover {
+  border-color: #c8d6e8;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(10, 103, 218, 0.14);
+}
+
+.field__textarea {
+  min-height: 118px;
+  resize: vertical;
+  padding-block: 11px;
+}
+
+.field__select {
+  appearance: none;
+  padding-inline-end: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6678' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 16px;
+}
+
+[dir='rtl'] .field__select {
+  background-position: left 13px center;
+}
+
+.field__input[type='date'] {
+  text-align: start;
+  direction: ltr;
+}
+
+[dir='rtl'] .field__input[type='date']::-webkit-calendar-picker-indicator {
+  margin-inline-start: auto;
+}
+
+.field__hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.field__error {
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.field--error .field__input {
+  border-color: #e3a4a4;
+  background: #fffafa;
+}
+
+.field--error .field__input:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(207, 59, 59, 0.14);
+}
+
+/* ---------- Checkbox & radio rows ---------- */
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.checkbox-row input,
+.radio input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--blue);
+  flex: 0 0 auto;
+}
+
+.checkbox-row label {
+  color: #4d5b72;
+  font-size: 0.83rem;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.field--checkbox {
+  gap: 6px;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-block-start: 2px;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #3f4d64;
+  font-size: 0.89rem;
+  cursor: pointer;
+}
+
+.radio input {
+  margin: 0;
+}
+
+.field--radio-group {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.field--radio-group .field__label {
+  padding: 0;
+  margin-block-end: 8px;
+}
+
+/* ---------- Demo notice & success state ---------- */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px dashed #bfd6f4;
+  border-radius: 12px;
+  background: #f3f8ff;
+}
+
+.notice__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue);
+}
+
+.notice__title {
+  color: #26364f;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.notice__text {
+  margin-block-start: 1px;
+  color: #62718a;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(24px, 4vw, 36px) 12px;
+  text-align: center;
+}
+
+.form-success:focus-visible {
+  outline: 3px solid rgba(10, 103, 218, 0.35);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.form-success__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #e6f7ee;
+  color: var(--success);
+}
+
+.form-success__title {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.form-success__text {
+  max-width: 420px;
+  color: var(--body);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.form-success .btn {
+  margin-block-start: 8px;
+}
+
+.form-whatsapp-note {
+  margin-block-start: -6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* ---------- Form breakpoints ---------- */
+
+@media (max-width: 620px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .form-grid__full {
+    grid-column: auto;
+  }
+
+  .clinic-form {
+    gap: 16px;
+  }
+
+  .radio-row {
+    gap: 14px;
+  }
+}
